@@ -14,10 +14,14 @@
 }
 
 * {
-    max-width: 100%;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+img, picture {
+    max-width: 100%;
+    display: block;
 }
 
 body {
@@ -30,32 +34,31 @@ body {
     place-items: center;
 }
 
-/* на мобильных (<600px) — в колонку */
+/* адаптив */
 @media (max-width: 600px) {
     .main-container {
-        flex-direction: column; /* меняем направление */
+        flex-direction: column;
     }
 }
 
 .main-container {
-    max-width: 40em;   /* ограничение сверху */
-    width: 95%;        /* растягивается под экран */
+    width: clamp(20em, 90%, 40em);
     border-radius: 20px;
     background-color: var(--white);
     display: flex;
-    flex-wrap: wrap;
     overflow: hidden;
-
 }
 
 .img-wrapper {
-    flex: 0 0 50%;;
+    flex: 0 0 50%;
     overflow: hidden;
 }
 
+.img-wrapper picture {
+    height: 100%;   /* даём высоту контейнеру для img */
+}
+
 .img-wrapper img {
-    display: block;
-    width: 100%;
     height: 100%;
     object-fit: cover; /* заполнит блок, сохранив пропорции, лишнее обрежет */
 }
@@ -64,11 +67,12 @@ body {
     flex: 0 0 50%;
     display: flex;
     flex-direction: column;
-    padding: 1.5em 2em;
-    gap: 1.5em
+    padding: 1rem 2rem;
+    /*padding: clamp(0.5rem, 2vw, 2rem);*/
+    gap: 1.5em;
 }
 
-.headnote > h1 {
+.headnote {
     font: var(--font-montserrat-regular);
     text-transform: uppercase;
     letter-spacing: 0.3em;
@@ -76,38 +80,40 @@ body {
     font-size: 0.8em;
 }
 
-.title > h1 {
+.title {
     font: var(--font-fraunces-bold);
     line-height: 1.1;
 }
 
-.price {
-    display: flex;
-    align-items: center;
-    gap: 1em;
-}
-
 .description {
+    overflow-wrap: break-word;
+    hyphens: auto;
     font: var(--font-montserrat-regular);
     color: var(--grey);
 }
 
-#current-price {
+.price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1em;
+}
+
+.current-price {
     font: var(--font-fraunces-bold);
     color: var(--green-500);
 }
 
-#before-price {
-    vertical-align: middle;
+.before-price {
     color: var(--grey);
     text-decoration: line-through;
     font: var(--font-montserrat-regular);
 }
 
-button.checkout {
-    display: inline-flex;       /* превращаем кнопку в flex-контейнер */
-    align-items: center;        /* центрируем иконку и текст по вертикали */
-    justify-content: center;    /* если нужно, выравниваем содержимое по центру */
+.checkout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 0.5em;
     border: none;
     border-radius: 10px;
@@ -115,12 +121,17 @@ button.checkout {
     background-color: var(--green-500);
     font: var(--font-montserrat-bold);
     color: var(--white);
+    cursor: pointer;
 }
 
+button.checkout:hover {
+    background-color: var(--green-700);
+}
 
 .attribution {
     font-size: 11px;
     text-align: center;
+    margin-top: 1rem;
 }
 
 .attribution a {
