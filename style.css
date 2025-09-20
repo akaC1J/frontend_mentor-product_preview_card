@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Fraunces:wght@700&display=swap');
+
+:root {
+    --green-500: hsl(158, 36%, 37%);
+    --green-700: hsl(158, 42%, 18%);
+    --black: hsl(212, 21%, 14%);
+    --grey: hsl(228, 12%, 48%);
+    --cream: hsl(30, 38%, 92%);
+    --white: hsl(0, 0%, 100%);
+
+    --font-montserrat-regular: 500 1rem/1.5 'Montserrat', sans-serif;
+    --font-montserrat-bold: 700 1rem/1.5 'Montserrat', sans-serif;
+    --font-fraunces-bold: 700 2rem/1.2 'Fraunces', serif;
+}
+
+* {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream);
+}
+
+.main-grid {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+}
+
+/* на мобильных (<600px) — в колонку */
+@media (max-width: 600px) {
+    .main-container {
+        flex-direction: column; /* меняем направление */
+    }
+}
+
+.main-container {
+    max-width: 40em;   /* ограничение сверху */
+    width: 95%;        /* растягивается под экран */
+    border-radius: 20px;
+    background-color: var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+
+}
+
+.img-wrapper {
+    flex: 0 0 50%;;
+    overflow: hidden;
+}
+
+.img-wrapper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* заполнит блок, сохранив пропорции, лишнее обрежет */
+}
+
+.content {
+    flex: 0 0 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5em 2em;
+    gap: 1.5em
+}
+
+.headnote > h1 {
+    font: var(--font-montserrat-regular);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--grey);
+    font-size: 0.8em;
+}
+
+.title > h1 {
+    font: var(--font-fraunces-bold);
+    line-height: 1.1;
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.description {
+    font: var(--font-montserrat-regular);
+    color: var(--grey);
+}
+
+#current-price {
+    font: var(--font-fraunces-bold);
+    color: var(--green-500);
+}
+
+#before-price {
+    vertical-align: middle;
+    color: var(--grey);
+    text-decoration: line-through;
+    font: var(--font-montserrat-regular);
+}
+
+button.checkout {
+    display: inline-flex;       /* превращаем кнопку в flex-контейнер */
+    align-items: center;        /* центрируем иконку и текст по вертикали */
+    justify-content: center;    /* если нужно, выравниваем содержимое по центру */
+    gap: 0.5em;
+    border: none;
+    border-radius: 10px;
+    padding: 1em;
+    background-color: var(--green-500);
+    font: var(--font-montserrat-bold);
+    color: var(--white);
+}
+
+
+.attribution {
+    font-size: 11px;
+    text-align: center;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
